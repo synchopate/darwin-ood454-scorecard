@@ -1,0 +1,29 @@
+{
+  "benchmark": "OOD-454",
+  "model": "Synchopate Darwin v7.1",
+  "evaluated_tasks": 454,
+  "unique_base_programs": 219,
+  "splits": {
+    "realworld_cve": 96,
+    "crash_parity": 60,
+    "zerocontam": 118,
+    "arm64_cross_isa": 180
+  },
+  "anti_leakage_checks": {
+    "task_id_overlap_vs_ood454_and_dev232": 0,
+    "base_id_overlap_vs_ood454_and_dev232": 0,
+    "ref_code_token_jaccard_ge_0_50": 0,
+    "anonymized_ghidra_pseudoc_exact_duplicates": 0,
+    "external_teacher_models_used": 0,
+    "ground_truth_signatures_in_cegar_prompts": 0,
+    "status": "VERIFIED_ZERO_LEAKAGE"
+  },
+  "eval_parity": {
+    "engine": "llama-server CUDA",
+    "context_tokens_per_slot": 16384,
+    "decoding": "deterministic greedy (temperature=0.0, top_k=1)",
+    "cegar_protocol": "2-turn blind binary-only differential feedback (compiler + runtime/crash harness only, zero reference C code)",
+    "anti_forgetting_battery": "General-36 (QA20 + GEN10 + CTRL6)",
+    "timeouts": 0
+  }
+}
