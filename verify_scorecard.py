@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Independent Zero-Dependency Verifier for Synchopate Darwin v7.1 on OOD-454.
+"""Independent Zero-Dependency Verifier for Synchopate Darwin v7.1 on OOD-454
+(both Static 454/454 Scorecard AND 4-Wave Strictly Disjoint Continual Streaming Scorecard).
 
 Verifies:
   1. SHA-256 integrity of all JSON scorecards against SHA256SUMS.txt
@@ -8,6 +9,8 @@ Verifies:
   4. Per-split breakdown across realworld_cve (96), crash_parity (60), zerocontam (118), arm64_cross_isa (180)
   5. General-36 anti-forgetting battery (QA20 + GEN10 + CTRL6)
   6. Exact paired 2x2 contingency tables and two-sided exact binomial McNemar p-values
+  7. 4-Wave Strictly Disjoint Continual Streaming (0 cross-wave task_id/base_id overlap,
+     144/144 General-36 preservation across 3 continual consolidation cycles, post-Sleep 340-task stats)
 """
 from __future__ import annotations
 
@@ -75,16 +78,85 @@ def summarize_model(label: str, data: dict, by_id: dict[str, dict]) -> None:
 
 
 def paired_report(name_a: str, map_a: dict[str, dict], name_b: str, map_b: dict[str, dict], field: str) -> None:
-    aw = sum(1 for t in map_a if map_a[t][field] and not map_b[t][field])
-    bw = sum(1 for t in map_a if map_b[t][field] and not map_a[t][field])
-    both_p = sum(1 for t in map_a if map_a[t][field] and map_b[t][field])
-    both_f = sum(1 for t in map_a if not map_a[t][field] and not map_b[t][field])
+    keys = list(map_a.keys())
+    aw = sum(1 for t in keys if map_a[t][field] and not map_b[t][field])
+    bw = sum(1 for t in keys if map_b[t][field] and not map_a[t][field])
+    both_p = sum(1 for t in keys if map_a[t][field] and map_b[t][field])
+    both_f = sum(1 for t in keys if not map_a[t][field] and not map_b[t][field])
     p_val = exact_mcnemar_p(aw, bw)
     print(
         f"  {name_a} vs {name_b} [{field:7s}] | "
         f"A-wins={aw:2d} B-wins={bw:2d} (net={aw-bw:+3d}) | "
         f"both_pass={both_p:3d} both_fail={both_f:2d} | exact two-sided McNemar p={p_val:.4f}"
     )
+
+
+def verify_continual_4waves(r_dar: dict[str, dict], r_ros: dict[str, dict], r_bas: dict[str, dict]) -> None:
+    cdir = ROOT / "continual_4waves"
+    if not cdir.exists():
+        return
+    print("\n=== 4-WAVE STRICTLY DISJOINT CONTINUAL STREAMING SCORECARD ===")
+    seen_tids: set[str] = set()
+    seen_bids: set[str] = set()
+    all_stream: dict[str, dict] = {}
+    post_sleep: dict[str, dict] = {}
+    total_gen_pass = 0
+    total_gen_max = 0
+
+    for w in (1, 2, 3, 4):
+        wd = json.loads((cdir / f"wave_{w}_eval.json").read_text())
+        rows = wd["rows"]
+        w_tids = {r["task_id"] for r in rows}
+        w_bids = {r["base_id"] for r in rows}
+        assert len(w_tids) == len(rows), f"Wave {w}: duplicate task_ids"
+        assert not (seen_tids & w_tids), f"Wave {w}: cross-wave task_id overlap!"
+        assert not (seen_bids & w_bids), f"Wave {w}: cross-wave base_id overlap!"
+        seen_tids |= w_tids
+        seen_bids |= w_bids
+
+        g36 = int(wd["general_36_pass"])
+        assert g36 == 36, f"Wave {w}: General-36 regression ({g36}/36)"
+        total_gen_pass += g36
+        total_gen_max += 36
+
+        p1 = sum(1 for r in rows if r["pass_1p"])
+        cg = sum(1 for r in rows if r["pass_cg"])
+        r_cg = sum(1 for t in w_tids if r_ros[t]["pass_cg"])
+        b_cg = sum(1 for t in w_tids if r_bas[t]["pass_cg"])
+        v_cg = sum(1 for t in w_tids if r_dar[t]["pass_cg"])
+        print(
+            f"  Wave {w} ({len(rows):3d} tasks | {wd['model']:30s}) | "
+            f"P1: {p1:3d}/{len(rows)} ({100*p1/len(rows):5.2f}%) | "
+            f"Retrial: {cg:3d}/{len(rows)} ({100*cg/len(rows):5.2f}%) | "
+            f"Rosetta: {r_cg:3d} | Base: {b_cg:3d} | Static v7.1: {v_cg:3d} | Gen36: {g36}/36"
+        )
+        for r in rows:
+            all_stream[r["task_id"]] = r
+            if w >= 2:
+                post_sleep[r["task_id"]] = r
+
+    assert set(all_stream) == set(r_dar), "4-wave union does not equal full OOD-454!"
+    tot_p1 = sum(1 for r in all_stream.values() if r["pass_1p"])
+    tot_cg = sum(1 for r in all_stream.values() if r["pass_cg"])
+    ps_p1 = sum(1 for r in post_sleep.values() if r["pass_1p"])
+    ps_cg = sum(1 for r in post_sleep.values() if r["pass_cg"])
+    print(f"\n  [PASS] 0 cross-wave task_id overlap | 0 cross-wave base_id overlap | 454/454 union verified.")
+    print(f"  [PASS] General-36 across all 4 waves (3 continual sleeps): {total_gen_pass}/{total_gen_max} (100.0%).")
+    print(f"  Overall 454/454 Stream: Pass 1 = {tot_p1}/454 ({100*tot_p1/454:.2f}%) | Retrial = {tot_cg}/454 ({100*tot_cg/454:.2f}%)")
+    print(f"  Post-Sleep Unseen (W2+W3+W4 = 340 tasks): Pass 1 = {ps_p1}/340 ({100*ps_p1/340:.2f}%) | Retrial = {ps_cg}/340 ({100*ps_cg/340:.2f}%)")
+
+    paired_report("Post-Sleep 340", post_sleep, "Rosetta", r_ros, "pass_cg")
+    paired_report("Post-Sleep 340", post_sleep, "Monza Base", r_bas, "pass_cg")
+    paired_report("Post-Sleep 340", post_sleep, "Static v7.1", r_dar, "pass_cg")
+
+    ab_p = cdir / "wave_4_pre_sleep3_ablation_eval.json"
+    if ab_p.exists():
+        ab = json.loads(ab_p.read_text())
+        w4 = json.loads((cdir / "wave_4_eval.json").read_text())
+        print(
+            f"  Wave 4 Sleep-3 Ablation (same GPU): pre-Sleep3 P1={ab['pass_1p']} CG={ab['pass_cg']} -> "
+            f"post-Sleep3 P1={w4['pass_1p']} CG={w4['pass_cg']} (Gen36: {ab['general_36_pass']}/36 -> {w4['general_36_pass']}/36)"
+        )
 
 
 def main() -> int:
@@ -119,11 +191,13 @@ def main() -> int:
             f"Darwin v7.1: {d_p1:3d}/{d_cg:3d} (Retrial vs Rosetta: {d_cg-r_cg:+d})"
         )
 
-    print("\n=== EXACT PAIRED 2x2 McNEMAR TESTS ===")
+    print("\n=== EXACT PAIRED 2x2 McNEMAR TESTS (STATIC OOD-454) ===")
     paired_report("Darwin v7.1", r_dar, "Rosetta", r_ros, "pass_cg")
     paired_report("Darwin v7.1", r_dar, "Rosetta", r_ros, "pass_1p")
     paired_report("Darwin v7.1", r_dar, "Monza Base", r_bas, "pass_cg")
     paired_report("Darwin v7.1", r_dar, "Monza Base", r_bas, "pass_1p")
+
+    verify_continual_4waves(r_dar, r_ros, r_bas)
 
     audit = json.loads((ROOT / "results/anti_leakage_audit.json").read_text())
     assert audit["anti_leakage_checks"]["status"] == "VERIFIED_ZERO_LEAKAGE"

@@ -1,0 +1,124 @@
+{
+  "protocol": "Strict 4-Wave Semantically Disjoint Prequential Online Evolution",
+  "num_waves": 4,
+  "total_tasks": 454,
+  "cross_wave_leakage_audit": {
+    "cross_wave_task_id_overlap": 0,
+    "cross_wave_base_id_overlap": 0,
+    "cross_wave_exact_anon_ghidra_overlap": 0,
+    "max_cross_wave_ref_3gram_jaccard": 0.2239,
+    "max_cross_wave_ref_id_jaccard": 0.4615,
+    "max_cross_wave_anon_ghidra_4gram_jaccard": 0.4697,
+    "status": "100%_DISJOINT_VERIFIED"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "n_tasks": 114,
+      "static_baselines": {
+        "monza_base": {
+          "pass_1p": 89,
+          "pct_1p": 78.07,
+          "pass_cg": 106,
+          "pct_cg": 92.98,
+          "fails_cg": 8
+        },
+        "rosetta": {
+          "pass_1p": 96,
+          "pct_1p": 84.21,
+          "pass_cg": 110,
+          "pct_cg": 96.49,
+          "fails_cg": 4
+        },
+        "darwin_v71_static": {
+          "pass_1p": 88,
+          "pct_1p": 77.19,
+          "pass_cg": 111,
+          "pct_cg": 97.37,
+          "fails_cg": 3
+        }
+      }
+    },
+    {
+      "wave": 2,
+      "n_tasks": 112,
+      "static_baselines": {
+        "monza_base": {
+          "pass_1p": 100,
+          "pct_1p": 89.29,
+          "pass_cg": 105,
+          "pct_cg": 93.75,
+          "fails_cg": 7
+        },
+        "rosetta": {
+          "pass_1p": 99,
+          "pct_1p": 88.39,
+          "pass_cg": 108,
+          "pct_cg": 96.43,
+          "fails_cg": 4
+        },
+        "darwin_v71_static": {
+          "pass_1p": 100,
+          "pct_1p": 89.29,
+          "pass_cg": 107,
+          "pct_cg": 95.54,
+          "fails_cg": 5
+        }
+      }
+    },
+    {
+      "wave": 3,
+      "n_tasks": 114,
+      "static_baselines": {
+        "monza_base": {
+          "pass_1p": 99,
+          "pct_1p": 86.84,
+          "pass_cg": 111,
+          "pct_cg": 97.37,
+          "fails_cg": 3
+        },
+        "rosetta": {
+          "pass_1p": 106,
+          "pct_1p": 92.98,
+          "pass_cg": 111,
+          "pct_cg": 97.37,
+          "fails_cg": 3
+        },
+        "darwin_v71_static": {
+          "pass_1p": 96,
+          "pct_1p": 84.21,
+          "pass_cg": 111,
+          "pct_cg": 97.37,
+          "fails_cg": 3
+        }
+      }
+    },
+    {
+      "wave": 4,
+      "n_tasks": 114,
+      "static_baselines": {
+        "monza_base": {
+          "pass_1p": 96,
+          "pct_1p": 84.21,
+          "pass_cg": 103,
+          "pct_cg": 90.35,
+          "fails_cg": 11
+        },
+        "rosetta": {
+          "pass_1p": 96,
+          "pct_1p": 84.21,
+          "pass_cg": 100,
+          "pct_cg": 87.72,
+          "fails_cg": 14
+        },
+        "darwin_v71_static": {
+          "pass_1p": 99,
+          "pct_1p": 86.84,
+          "pass_cg": 105,
+          "pct_cg": 92.11,
+          "fails_cg": 9
+        }
+      }
+    }
+  ]
+}

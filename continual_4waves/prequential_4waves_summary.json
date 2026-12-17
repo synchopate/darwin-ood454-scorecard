@@ -1,0 +1,111 @@
+{
+  "mode": "continual_from_darwin_v7.1",
+  "protocol": "Strict 4-Wave Semantically Disjoint Prequential Online Evolution",
+  "cross_wave_leakage_audit": {
+    "cross_wave_task_id_overlap": 0,
+    "cross_wave_base_id_overlap": 0,
+    "cross_wave_exact_anon_ghidra_overlap": 0,
+    "max_cross_wave_ref_3gram_jaccard": 0.2239,
+    "max_cross_wave_ref_id_jaccard": 0.4615,
+    "max_cross_wave_anon_ghidra_4gram_jaccard": 0.4697,
+    "status": "100%_DISJOINT_VERIFIED"
+  },
+  "total_stream_p1": "390/454 (85.90%)",
+  "total_stream_cg": "430/454 (94.71%)",
+  "paired_vs_monza_base_cg": {
+    "stream_wins": 15,
+    "ref_wins": 10,
+    "net": 5,
+    "mcnemar_p": 0.4244
+  },
+  "paired_vs_rosetta_cg": {
+    "stream_wins": 13,
+    "ref_wins": 12,
+    "net": 1,
+    "mcnemar_p": 1.0
+  },
+  "paired_vs_v71_static_cg": {
+    "stream_wins": 8,
+    "ref_wins": 12,
+    "net": -4,
+    "mcnemar_p": 0.5034
+  },
+  "paired_vs_rosetta_p1": {
+    "stream_wins": 26,
+    "ref_wins": 33,
+    "net": -7,
+    "mcnemar_p": 0.435
+  },
+  "post_sleep_unseen_340": {
+    "n_tasks": 340,
+    "stream_p1": "296/340 (87.06%)",
+    "stream_cg": "324/340 (95.29%)",
+    "rosetta_cg": "319/340",
+    "static_v71_cg": "323/340",
+    "monza_base_cg": "319/340",
+    "paired_vs_rosetta_cg": {
+      "stream_wins": 11,
+      "ref_wins": 6,
+      "net": 5,
+      "mcnemar_p": 0.3323
+    },
+    "paired_vs_static_v71_cg": {
+      "stream_wins": 7,
+      "ref_wins": 6,
+      "net": 1,
+      "mcnemar_p": 1.0
+    },
+    "paired_vs_monza_base_cg": {
+      "stream_wins": 11,
+      "ref_wins": 6,
+      "net": 5,
+      "mcnemar_p": 0.3323
+    }
+  },
+  "wave_4_ablation_pre_vs_post_sleep3": {
+    "after_w2": {
+      "p1": "95/114",
+      "cg": "100/114",
+      "gen36": "36/36"
+    },
+    "after_w3": {
+      "p1": "97/114",
+      "cg": "101/114",
+      "gen36": "36/36"
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "model": "darwin-v7.1-initial",
+      "n_tasks": 114,
+      "general_36": "36/36",
+      "stream_p1": "94/114 (82.46%)",
+      "stream_cg": "106/114 (92.98%)"
+    },
+    {
+      "wave": 2,
+      "model": "darwin-continual-after-sleep1",
+      "n_tasks": 112,
+      "general_36": "36/36",
+      "stream_p1": "105/112 (93.75%)",
+      "stream_cg": "110/112 (98.21%)"
+    },
+    {
+      "wave": 3,
+      "model": "darwin-continual-after-sleep2",
+      "n_tasks": 114,
+      "general_36": "36/36",
+      "stream_p1": "94/114 (82.46%)",
+      "stream_cg": "113/114 (99.12%)"
+    },
+    {
+      "wave": 4,
+      "model": "darwin-continual-after-sleep3",
+      "n_tasks": 114,
+      "general_36": "36/36",
+      "stream_p1": "97/114 (85.09%)",
+      "stream_cg": "101/114 (88.6%)"
+    }
+  ]
+}
