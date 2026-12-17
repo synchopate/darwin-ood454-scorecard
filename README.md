@@ -56,7 +56,7 @@ Key continual-learning observations (honestly disclosed):
 - **Pass-1 Lift:** Overall Pass 1 rose from `383/454 (84.36%)` static v7.1 to **`390/454 (85.90%)`** (`+7` tasks), halving the Pass-1 gap to Rosetta (`-14 -> -7`).
 - **Same-GPU Sleep-3 Ablation on Wave 4:** Consolidating Wave 3 traces improved Wave 4 on both Pass 1 (`95 -> 97/114`) and Retrial (`100 -> 101/114`) while holding General-36 at `36/36`.
 - **Zero Catastrophic Forgetting:** `144/144 (100%)` across 4 consecutive General-36 evaluations (`QA20`, `GEN10`, `CTRL6`).
-- **Honest Limit:** Starting from already-strong Darwin v7.1 near the ~95% ceiling yields a modest `+1` net gain over static v7.1 on the 340 post-sleep tasks (`p = 1.0000`). A companion **Zero-to-Hero** 4-wave continual run starting from 100% unmodified Monza Base (zero prior reversing training data) is currently in execution and will be archived in this repository upon completion.
+- **Honest Limit:** Starting from already-strong Darwin v7.1 near the ~95% ceiling yields a modest `+1` net gain over static v7.1 on the 340 post-sleep tasks (`p = 1.0000`). Cold-starting continual consolidation from zero prior domain data on a single 114-task wave yields too few blind-rescue episodes (~16) to train full additive capacity without overfitting (cleanly rejected by the validation early-stopping gate); scaling zero-prior continual learning to multi-thousand-task streams is the explicit focus of our next research compute phase.
 
 ## 6. Anti-Leakage & Repository Contents
 
