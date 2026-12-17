@@ -1,6 +1,6 @@
 {
   "model": "synchopate-darwin-v7.1",
-  "env": "cuda_llama_server_16k_parity_bf16_eval",
+  "env": "cuda_llama_server_16k_parity_gguf_base_plus_bf16_adapter",
   "suite": "ood454",
   "n_total": 454,
   "n_unique_base_ids": 219,

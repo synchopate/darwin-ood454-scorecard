@@ -21,9 +21,10 @@
   "eval_parity": {
     "engine": "llama-server CUDA",
     "context_tokens_per_slot": 16384,
-    "decoding": "deterministic greedy (temperature=0.0, top_k=1)",
+    "decoding": "greedy (temperature=0.0, top_k=1, effort=0.35 Turn 0 / effort=0.20 2-turn CEGAR; -np 16 CUDA continuous batching)",
     "cegar_protocol": "2-turn blind binary-only differential feedback (compiler + runtime/crash harness only, zero reference C code)",
     "anti_forgetting_battery": "General-36 (QA20 + GEN10 + CTRL6)",
     "timeouts": 0
-  }
+  },
+  "benchmark_origin": "Chandelkar (2026), rexion-ai/rosetta-datasets (arXiv:2612.12500)"
 }
