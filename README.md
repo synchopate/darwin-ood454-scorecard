@@ -6,6 +6,8 @@ This repository provides the complete, machine-readable, SHA-256 verified **OOD-
 
 > **Scope & Transparency:** This artifact publishes complete per-task evaluation results (`454/454` tasks across all evaluated models and continual waves), General-36 anti-forgetting verification, anti-leakage audit metadata, and `verify_scorecard.py`. Proprietary training source code and continual-consolidation architecture internals are intentionally omitted.
 
+> **Compiled Stock GGUF Release (Apache 2.0, Zero Custom Hooks):** A compiled 100% standard GGUF v3 build of Darwin v7.1 on `Inkling-2-Mini-Monza-RS-v3` (`18.20 GiB`, SHA-256 `2053c652f7a730eda46de88649a4024941fbe3b67c8f9bdc102a0b0c459f7767`) is available at [Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF](https://huggingface.co/Synchopate/Inkling-2-Mini-Monza-RS-v3-Darwin-v71-GGUF) and runs drop-in on unmodified `llama.cpp`, Ollama, LM Studio, and `llama-modchip v4.2.0`. Directly measured on stock `llama-server` with zero Darwin flags: **`36/36` General-36** and **`15/21` blind repair** across all 21 discordant OOD-454 tasks where Monza Base (`6/21`) and raw Darwin v7.1 (`15/21`) disagreed (**`12/21` single-shot Pass 1** vs `8/21` raw hook and `3/21` base). Full 454-task re-evaluation across the remaining 433 concordant tasks was not repeated on the compiled build; community verification and discrepancy reports via GitHub Issues are explicitly welcomed.
+
 ## 1. Quick Independent Verification (Zero Dependencies)
 
 ```bash
